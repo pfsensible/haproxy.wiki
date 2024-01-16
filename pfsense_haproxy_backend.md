@@ -51,7 +51,12 @@ OPTIONS (= is mandatory):
         type: int
 
 - httpcheck_method
-        HTTP check method.
+        HTTP check method. OPTIONS is the method usually best to
+        perform server checks, HEAD and GET can also be used. If the
+        server gets marked as down in the stats page then changing
+        this to GET usually has the biggest chance of working, but
+        might cause more processing overhead on the websever and is
+        less easy to filter out of its logs.
         choices: [OPTIONS, HEAD, GET, POST, PUT, DELETE, TRACE]
         default: null
         type: str
@@ -116,14 +121,14 @@ METADATA:
 EXAMPLES:
 
 - name: Add backend
-  pfsense_haproxy_backend:
+  pfsensible.haproxy.pfsense_haproxy_backend:
     name: exchange
     balance: leastconn
-    httpcheck_method: HTTP
+    httpcheck_method: OPTIONS
     state: present
 
 - name: Remove backend
-  pfsense_haproxy_backend:
+  pfsensible.haproxy.pfsense_haproxy_backend:
     name: exchange
     state: absent
 
@@ -133,7 +138,7 @@ RETURN VALUES:
         the set of commands that would be pushed to the remote device
         (if pfSense had a CLI)
         returned: always
-        sample: ['create haproxy_backend ''exchange'', balance=''leastconn'', httpcheck_method=''HTTP''',
+        sample: ['create haproxy_backend ''exchange'', balance=''leastconn'', httpcheck_method=''OPTIONS''',
           delete haproxy_backend 'exchange']
         type: list
 ```
