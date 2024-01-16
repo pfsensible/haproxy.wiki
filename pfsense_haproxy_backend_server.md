@@ -1,4 +1,4 @@
-# pfsensible.core.pfsense_haproxy_backend_server
+# pfsensible.haproxy.pfsense_haproxy_backend_server
 ```
 
         Manage pfSense haproxy servers
